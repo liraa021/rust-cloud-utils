@@ -1,0 +1,44 @@
+# Cargo
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Testing
+coverage/
+*.profraw
+*.profdata
+
+# Environment
+.env
+.env.local
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Logs
+*.log
+
+# Benchmarks
+benches/results/
+
+# Fuzzing
+fuzz/artifacts/
+fuzz/corpus/

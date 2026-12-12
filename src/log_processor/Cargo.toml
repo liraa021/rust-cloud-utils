@@ -1,0 +1,43 @@
+[package]
+name = "log-processor"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance log parser, filter, and shipper"
+license = "MIT"
+repository = "https://github.com/rodrigolira94/rust-cloud-utils"
+documentation = "https://github.com/rodrigolira94/rust-cloud-utils/blob/main/src/log_processor/README.md"
+categories = ["command-line-utilities", "logging", "parsing"]
+keywords = ["log", "parser", "loki", "elasticsearch", "json", "regex", "syslog"]
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "tracing", "rt-multi-thread", "macros", "time", "fs", "io-util", "signal", "process", "sync", "net", "io-std"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true, features = ["derive", "env", "wrap_help", "cargo", "string"] }
+config = { workspace = true }
+reqwest = { workspace = true }
+hyper = { workspace = true }
+regex = { workspace = true }
+lazy_static = { workspace = true }
+chrono = { workspace = true }
+time = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+uuid = { workspace = true }
+
+# Output targets
+prometheus = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry-otlp = { workspace = true }
+opentelemetry-prometheus = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+mockall = { workspace = true }
+wiremock = { workspace = true }

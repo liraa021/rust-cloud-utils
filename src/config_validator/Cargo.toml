@@ -1,0 +1,48 @@
+[package]
+name = "config-validator"
+version = "0.1.0"
+edition = "2021"
+description = "Validate Terraform, Kubernetes, Helm, and JSON Schema configs with Policy-as-Code"
+license = "MIT"
+repository = "https://github.com/rodrigolira94/rust-cloud-utils"
+documentation = "https://github.com/rodrigolira94/rust-cloud-utils/blob/main/src/config_validator/README.md"
+categories = ["validation", "policy", "terraform", "kubernetes", "helm", "json-schema"]
+keywords = ["validation", "terraform", "kubernetes", "helm", "json-schema", "opa", "policy", "iac", "cicd"]
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "tracing", "rt-multi-thread", "macros", "time", "fs", "io-util", "signal", "process", "sync", "net", "io-std"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true, features = ["derive", "env", "wrap_help", "cargo", "string"] }
+config = { workspace = true }
+reqwest = { workspace = true }
+chrono = { workspace = true }
+time = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+uuid = { workspace = true }
+
+# Validation
+jsonschema = { workspace = true }
+schemars = { workspace = true }
+cue = { workspace = true }
+
+# Terraform
+hcl = { version = "0.12", features = ["serde"] }
+terraform-config-inspect = "0.1"
+
+# Kubernetes
+kube = { workspace = true }
+k8s-openapi = { workspace = true }
+
+# Helm
+helm = { version = "0.12", features = ["serde"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+mockall = { workspace = true }
+wiremock = { workspace = true }
